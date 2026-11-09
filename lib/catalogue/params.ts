@@ -1,6 +1,8 @@
 import type { ListParams } from "@/lib/erp/queries";
 
-/** Products per page on a category page / search (the ERP allows up to 48). */
+/** Largest per_page the ERP accepts; anything above is rejected with a 422. */
+export const ERP_MAX_PER_PAGE = 48;
+/** Products per page on a category page / search. */
 export const PER_PAGE = 12;
 export const MAX_PAGE = 1000;
 const MAX_OPTION_VALUES = 20;

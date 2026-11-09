@@ -1,14 +1,14 @@
 import type { MetadataRoute } from "next";
 import { connection } from "next/server";
 import { categories, products } from "@/lib/catalog";
+import { ERP_MAX_PER_PAGE } from "@/lib/catalogue/params";
 import { catalogueSource } from "@/lib/catalogue-source";
 import { getCategoryTree, listProducts } from "@/lib/erp/queries";
 import type { ProductListItem } from "@/lib/erp/types";
 import { buildSitemap, flattenCategorySlugs } from "@/lib/seo/sitemap";
 import { siteUrl } from "@/lib/site-url";
 
-/** Within the ERP's per_page limit: 100 is rejected with a 422. */
-const PAGE_SIZE = 50;
+const PAGE_SIZE = ERP_MAX_PER_PAGE;
 
 /** Every published product, page by page (each page is a cached, "products"-tagged ERP read). */
 async function allErpProducts(): Promise<ProductListItem[]> {
