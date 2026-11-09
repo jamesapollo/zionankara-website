@@ -19,9 +19,17 @@ describe("getContactOrNull", () => {
     erpGet.mockResolvedValue({ data: { contact: { phone: "+254700000000" } } });
     expect(await getContactOrNull()).toEqual({ phone: "+254700000000" });
   });
-  it("returns null (does not throw) on any failure", async () => {
+  it("returns null (does not throw) on a failure with no earlier contact", async () => {
+    erpGet.mockResolvedValueOnce({ data: {} }); // a good read with no contact clears the remembered one
+    await getContactOrNull();
     erpGet.mockRejectedValue(new Error("boom"));
     await expect(getContactOrNull()).resolves.toBeNull();
+  });
+  it("keeps serving the last good contact when a later ERP read fails", async () => {
+    erpGet.mockResolvedValueOnce({ data: { contact: { phone: "+254711111111" } } });
+    expect(await getContactOrNull()).toEqual({ phone: "+254711111111" });
+    erpGet.mockRejectedValue(new Error("ERP request timed out after 8000ms"));
+    expect(await getContactOrNull()).toEqual({ phone: "+254711111111" });
   });
   it("returns null when the store has no contact", async () => {
     erpGet.mockResolvedValue({ data: {} });

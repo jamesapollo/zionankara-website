@@ -26,15 +26,24 @@ function reportOnce(what: string, error: unknown) {
  * thrown through a nested cache is reported too. Error class identity across the cache boundary is not relied on. A failed result is cached for
  * the same ~5 minutes (a shorter lifetime makes prerender report cache misses).
  */
+/*
+ * Last contact the ERP returned in this server process. A slow or failed ERP read serves it instead of
+ * null, so a brief ERP stall does not blank the info strip for every visitor until the cache entry expires.
+ * A successful read always replaces it (including with null, when the store removes its contact details).
+ */
+let lastGoodContact: ContactDetails | null = null;
+
 async function fetchContact(): Promise<ContactDetails | null> {
   "use cache";
   cacheLife({ stale: 300, revalidate: 300, expire: 3600 });
   cacheTag(ERP_TAG, "store");
   try {
-    return ((await erpGet<{ data: ErpStore }>("/api/v1/storefront/store")) as { data: ErpStore }).data.contact ?? null;
+    const contact = ((await erpGet<{ data: ErpStore }>("/api/v1/storefront/store")) as { data: ErpStore }).data.contact ?? null;
+    lastGoodContact = contact;
+    return contact;
   } catch (error) {
     reportOnce("store contact", error);
-    return null;
+    return lastGoodContact;
   }
 }
 
@@ -59,7 +68,7 @@ async function fetchNav(): Promise<CategoryRowItem[]> {
   }
 }
 
-/** Contact details for the header and footer, or null on any ERP failure. */
+/** Contact details for the header and footer; on an ERP failure the last good details, else null. */
 export function getContactOrNull(): Promise<ContactDetails | null> {
   return fetchContact();
 }

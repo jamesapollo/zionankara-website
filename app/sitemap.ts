@@ -7,7 +7,8 @@ import type { ProductListItem } from "@/lib/erp/types";
 import { buildSitemap, flattenCategorySlugs } from "@/lib/seo/sitemap";
 import { siteUrl } from "@/lib/site-url";
 
-const PAGE_SIZE = 100;
+/** Within the ERP's per_page limit: 100 is rejected with a 422. */
+const PAGE_SIZE = 50;
 
 /** Every published product, page by page (each page is a cached, "products"-tagged ERP read). */
 async function allErpProducts(): Promise<ProductListItem[]> {
