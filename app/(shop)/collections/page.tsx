@@ -10,14 +10,14 @@ import { sanitizeListing } from "@/lib/catalogue/params";
 import { categoryHref } from "@/lib/erp/queries";
 
 export const metadata: Metadata = {
-  title: "Ankara Shop: Dresses, Two Piece Sets & African Prints",
+  title: { absolute: "Shop Beautiful Ankara Dresses in Kenya | Zion Ankara" },
   description:
     "Browse Zionankara's Ankara dresses, gowns, two-piece sets, kimonos and African print clothing. Filter by size, colour, occasion and price.",
 };
 
 const title = (
   <>
-    Ankara <em className="text-accent">collections</em>
+    Shop African Print <em className="text-accent">Dresses</em>
   </>
 );
 

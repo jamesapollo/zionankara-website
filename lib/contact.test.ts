@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { locationLabel, mailHref, socialLinks, telHref, whatsappHref, whatsappOrderHref } from "./contact";
+import { locationLabel, mailHref, socialLinks, telHref, whatsappEnquiryHref, whatsappHref, whatsappOrderHref } from "./contact";
 import type { ContactDetails } from "./erp/types";
 
 const base: ContactDetails = {
@@ -24,6 +24,18 @@ describe("whatsappHref", () => {
     expect(whatsappHref(null)).toBeNull();
     expect(whatsappHref("")).toBeNull();
     expect(whatsappHref("+")).toBeNull();
+  });
+});
+
+describe("whatsappEnquiryHref", () => {
+  it("pre-fills a greeting for the store's number", () => {
+    const href = whatsappEnquiryHref("+254 700 000 000")!;
+    expect(href.startsWith("https://wa.me/254700000000?text=")).toBe(true);
+    expect(decodeURIComponent(href.split("?text=")[1])).toBe("Hello Zionankara, I have an enquiry.");
+  });
+  it("is null without a number", () => {
+    expect(whatsappEnquiryHref(null)).toBeNull();
+    expect(whatsappEnquiryHref("  ")).toBeNull();
   });
 });
 

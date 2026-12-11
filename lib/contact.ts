@@ -32,6 +32,12 @@ export function whatsappHref(whatsapp: string | null | undefined): string | null
   return digits ? `https://wa.me/${digits}` : null;
 }
 
+/** `wa.me` link that opens a chat with the store, pre-filled with a general enquiry greeting. */
+export function whatsappEnquiryHref(whatsapp: string | null | undefined): string | null {
+  const base = whatsappHref(whatsapp);
+  return base ? `${base}?text=${encodeURIComponent("Hello Zionankara, I have an enquiry.")}` : null;
+}
+
 export type WhatsAppOrder = {
   title: string;
   /** Lines such as "Size: UK 10"; empty ones are skipped. */

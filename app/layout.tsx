@@ -18,11 +18,11 @@ const jost = Jost({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Ankara Dresses & African Fashion in Kenya | Zionankara",
+    default: "Shop Best Ankara Dresses & Kitenge Fashion in Kenya | Zion Ankara",
     template: "%s | Zionankara",
   },
   description:
-    "Nairobi's Ankara clothing boutique: Ankara dresses, Ankara two piece sets and African inspired fashion in the best Ankara prints in Kenya. Shipped worldwide.",
+    "Shop the best Ankara and Kitenge fashion in Kenya. Discover African Ankara dresses, two-piece sets and unique African-inspired outfits. Worldwide shipping available.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

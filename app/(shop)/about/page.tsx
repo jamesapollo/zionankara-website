@@ -3,9 +3,9 @@ import Image from "next/image";
 import { ButtonLink } from "@/components/button-link";
 
 export const metadata: Metadata = {
-  title: { absolute: "About Zionankara | Ankara Clothing Boutique in Nairobi" },
+  title: { absolute: "Our Story | African Print Dresses, Ankara & Kitenge – Zion Ankara" },
   description:
-    "The story behind Zionankara — authentic Ankara wax prints, cut in small batches with clean modern lines and finished by hand.",
+    "Discover the story behind Zion Ankara, a Nairobi-based Kitenge and Ankara shop creating beautiful African print dresses and unique African-inspired pieces in small batches, finished by hand.",
 };
 
 const eyebrow = "text-label font-normal uppercase tracking-[0.28em] text-accent";
@@ -38,7 +38,9 @@ export default function AboutPage() {
           Woven in heritage, <em className="text-accent">worn</em> around the world.
         </h1>
         <p className="max-w-[560px] text-[clamp(16px,1.3vw,18px)] leading-[1.8] text-copy">
-          Zionankara is a small Ankara shop and atelier in Nairobi, dedicated to one idea — that Ankara deserves the same care as any fine textile.
+          Zionankara is a small Ankara and kitenge shop and atelier in Nairobi — loved by many as one of the best
+          kitenge shops in Kenya — dedicated to one idea: that African print deserves the same care as any fine
+          textile.
         </p>
       </section>
 
@@ -62,8 +64,9 @@ export default function AboutPage() {
             A love of print, <em>passed down</em>.
           </h2>
           <p className="max-w-[520px] text-body-lg leading-[1.8] text-copy">
-            It started in a family sewing room, surrounded by bolts of wax print and the women who wore them with pride.
-            Our founder wanted those prints to live in pieces that felt as considered as anything in a fine boutique.
+            It started in a family sewing room, surrounded by bolts of kitenge and wax print and the women who wore them
+            with pride. Our founder wanted those prints to live in pieces that felt as considered as anything in a fine
+            boutique.
           </p>
           <p className="max-w-[520px] text-body-lg leading-[1.8] text-copy">
             Today, Zionankara dresses women across the world — for weddings, celebrations and the quiet everyday.

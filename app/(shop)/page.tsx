@@ -37,17 +37,17 @@ export default function Home() {
           <div className="flex w-[min(100%,clamp(340px,36vw,520px))] flex-col gap-[clamp(20px,2.4vw,32px)]">
             <h1 className="flex items-center gap-3.5 text-small font-normal uppercase tracking-label text-[#3e3a36]">
               <span className="h-px w-10 shrink-0 bg-accent" />
-              Ankara Dresses &amp; African Print Clothing
+              Shop the Best Kitenge &amp; African Ankara Fashion in Kenya.
             </h1>
             <p className="font-display text-display leading-[0.98] tracking-[-0.01em] text-balance">
               Heritage, <em className="text-accent">tailored</em> for the woman of now.
             </p>
             <p className="max-w-[420px] text-[clamp(16px,1.3vw,18px)] leading-[1.7] text-pretty text-[#3e3a36]">
-              Contemporary, African inspired silhouettes cut from the best Ankara prints in Kenya — pieces made to be
-              treasured, worn and passed on.
+              Contemporary, African inspired silhouettes cut from the best Ankara and kitenge prints in Kenya — pieces
+              made to be treasured, worn and passed on.
             </p>
             <div className="flex flex-wrap gap-4">
-              <ButtonLink href="#new">Shop the collection</ButtonLink>
+              <ButtonLink href="/collections">Shop the collection</ButtonLink>
               <ButtonLink href="#categories" variant="secondary">
                 Explore prints
               </ButtonLink>
@@ -125,10 +125,9 @@ export default function Home() {
               Woven in heritage, <em>worn</em> around the world.
             </h2>
             <p className="max-w-[520px] text-body-lg leading-[1.8] text-pretty text-copy">
-              Zionankara began as a small Ankara clothing boutique in Nairobi, with a simple belief: that Ankara deserves
-              the same care as any fine textile. We source
-              authentic wax prints, then cut each piece in small batches with clean, modern lines — for daughters,
-              mothers and grandmothers alike.
+              Zionankara began as a small Ankara and kitenge shop in Nairobi, with a simple belief: that African print
+              deserves the same care as any fine textile. We source authentic wax prints, then cut each piece in small
+              batches with clean, modern lines — for daughters, mothers and grandmothers alike.
             </p>
             <p className="max-w-[520px] text-body-lg leading-[1.8] text-pretty text-copy">
               Every garment is finished by hand and made to last for generations.
