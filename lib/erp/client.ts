@@ -32,14 +32,22 @@ function env(name: string): string {
 
 /** True when ERP_API_URL, STOREFRONT_SIGNING_SECRET and ERP_STOREFRONT_HOST are all set. */
 export function erpConfigured(): boolean {
-  return Boolean(env("ERP_API_URL") && env("STOREFRONT_SIGNING_SECRET") && env("ERP_STOREFRONT_HOST"));
+  return Boolean(
+    env("ERP_API_URL") &&
+    env("STOREFRONT_SIGNING_SECRET") &&
+    env("ERP_STOREFRONT_HOST"),
+  );
 }
 
 function config() {
   const baseUrl = env("ERP_API_URL");
   const secret = env("STOREFRONT_SIGNING_SECRET");
   if (!baseUrl || !secret) {
-    throw new ErpError("ERP_API_URL and STOREFRONT_SIGNING_SECRET must be set", 0, "config");
+    throw new ErpError(
+      "ERP_API_URL and STOREFRONT_SIGNING_SECRET must be set",
+      0,
+      "config",
+    );
   }
   const host = env("ERP_STOREFRONT_HOST");
   if (!host) throw new ErpError("ERP_STOREFRONT_HOST must be set", 0, "config");
@@ -83,8 +91,10 @@ async function signedFetch(
     "X-Storefront-Timestamp": String(timestamp),
     "X-Storefront-Signature": signature,
   });
-  for (const [name, value] of Object.entries(extraHeaders)) headers.set(name, value);
+  for (const [name, value] of Object.entries(extraHeaders))
+    headers.set(name, value);
   if (body !== "") headers.set("Content-Type", "application/json");
+
   try {
     return await fetch(url, {
       method,
@@ -122,16 +132,31 @@ export async function erpGet<T>(
   path: string,
   opts: { clientIp?: string } = {},
 ): Promise<T | ErpRedirect> {
-  const res = await signedFetch(path, "GET", "", opts.clientIp ?? NO_SHOPPER_IP);
+  const res = await signedFetch(
+    path,
+    "GET",
+    "",
+    opts.clientIp ?? NO_SHOPPER_IP,
+  );
+
   if (!res.ok) {
     // An unknown storefront host is a deployment misconfiguration, not a missing page: never cache it as notFound.
-    if (res.status === 404 && ((await readJson(res)) as { message?: unknown } | null)?.message === STORE_NOT_FOUND) {
-      throw new ErpError("ERP does not recognise this storefront host (check ERP_STOREFRONT_HOST)", 404, "config");
+    if (
+      res.status === 404 &&
+      ((await readJson(res)) as { message?: unknown } | null)?.message ===
+        STORE_NOT_FOUND
+    ) {
+      throw new ErpError(
+        "ERP does not recognise this storefront host (check ERP_STOREFRONT_HOST)",
+        404,
+        "config",
+      );
     }
     throw new ErpError(`ERP responded ${res.status}`, res.status);
   }
   const json = (await readJson(res)) as T | ErpRedirect | null;
-  if (json === null) throw new ErpError("ERP returned an unreadable body", res.status);
+  if (json === null)
+    throw new ErpError("ERP returned an unreadable body", res.status);
   return json;
 }
 
@@ -144,8 +169,15 @@ export async function erpPost<T>(
   body: unknown,
   opts: { clientIp: string; headers?: Record<string, string> },
 ): Promise<{ status: number; data: T }> {
-  const res = await signedFetch(path, "POST", JSON.stringify(body), safeIp(opts.clientIp), opts.headers);
-  if (res.status >= 500) throw new ErpError(`ERP responded ${res.status}`, res.status);
+  const res = await signedFetch(
+    path,
+    "POST",
+    JSON.stringify(body),
+    safeIp(opts.clientIp),
+    opts.headers,
+  );
+  if (res.status >= 500)
+    throw new ErpError(`ERP responded ${res.status}`, res.status);
   return { status: res.status, data: (await readJson(res)) as T };
 }
 
@@ -153,8 +185,12 @@ export async function erpPost<T>(
  * Signed, uncached GET for a shopper (real client IP). Like erpPost: 4xx comes back as status + body,
  * 5xx and network failure throw ErpError.
  */
-export async function erpGetLive<T>(path: string, opts: { clientIp: string }): Promise<{ status: number; data: T }> {
+export async function erpGetLive<T>(
+  path: string,
+  opts: { clientIp: string },
+): Promise<{ status: number; data: T }> {
   const res = await signedFetch(path, "GET", "", safeIp(opts.clientIp));
-  if (res.status >= 500) throw new ErpError(`ERP responded ${res.status}`, res.status);
+  if (res.status >= 500)
+    throw new ErpError(`ERP responded ${res.status}`, res.status);
   return { status: res.status, data: (await readJson(res)) as T };
 }
