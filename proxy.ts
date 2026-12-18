@@ -5,6 +5,11 @@ import { ErpError, erpConfigured, erpGet } from "@/lib/erp/client";
 // The ERP rejects longer slugs, so they cannot exist and need no lookup.
 const MAX_SLUG_LENGTH = 120;
 
+// Rewrite missing slugs to a path with no route. Rewriting to Next's internal `/_not-found`
+// works under `next start` but is served as a prerendered 200 page on Vercel, so use an
+// ordinary unmatched path to get the router's real 404 response and the custom not-found UI.
+const NOT_FOUND_PATH = "/__missing-page__";
+
 type Lookup = { kind: "found" } | { kind: "missing" } | { kind: "moved"; slug: string } | { kind: "error" };
 
 function productPath(slug: string): string {
@@ -58,9 +63,9 @@ export async function proxy(request: NextRequest) {
   try {
     slug = decodeURIComponent(route.raw);
   } catch {
-    return NextResponse.rewrite(new URL("/_not-found", request.url));
+    return NextResponse.rewrite(new URL(NOT_FOUND_PATH, request.url));
   }
-  if (slug.length > MAX_SLUG_LENGTH) return NextResponse.rewrite(new URL("/_not-found", request.url));
+  if (slug.length > MAX_SLUG_LENGTH) return NextResponse.rewrite(new URL(NOT_FOUND_PATH, request.url));
 
   const result = await lookup(
     route.kind === "product"
@@ -68,7 +73,7 @@ export async function proxy(request: NextRequest) {
       : `/api/v1/storefront/categories/${encodeURIComponent(slug)}`,
   );
 
-  if (result.kind === "missing") return NextResponse.rewrite(new URL("/_not-found", request.url));
+  if (result.kind === "missing") return NextResponse.rewrite(new URL(NOT_FOUND_PATH, request.url));
   if (result.kind === "moved") {
     const destination = route.kind === "product" ? productPath(result.slug) : categoryPath(result.slug);
     return NextResponse.redirect(new URL(destination, request.url), 308);
