@@ -14,18 +14,19 @@ describe("buildSitemap", () => {
       "https://www.zionankara.com",
       "https://www.zionankara.com/about",
       "https://www.zionankara.com/contact",
+      "https://www.zionankara.com/shipping-returns",
       "https://www.zionankara.com/collections",
       "https://www.zionankara.com/collections/new-in",
       "https://www.zionankara.com/collections/gowns",
       "https://www.zionankara.com/products/asa-peplum-set",
       "https://www.zionankara.com/products/ife-wrap-dress",
     ]);
-    expect(entries[6]).toMatchObject({
+    expect(entries[7]).toMatchObject({
       lastModified: "2026-11-01T10:00:00Z",
       images: ["https://media.zionankara.com/a.jpg"],
     });
-    expect(entries[7]).not.toHaveProperty("lastModified");
-    expect(entries[7]).not.toHaveProperty("images");
+    expect(entries[8]).not.toHaveProperty("lastModified");
+    expect(entries[8]).not.toHaveProperty("images");
   });
 
   it("drops duplicates and encodes slugs", () => {

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 /** Pages that exist whatever the catalogue holds. */
-export const STATIC_PATHS = ["/", "/about", "/contact", "/collections", "/collections/new-in"] as const;
+export const STATIC_PATHS = ["/", "/about", "/contact", "/shipping-returns", "/collections", "/collections/new-in"] as const;
 
 export type SitemapProduct = { slug: string; updatedAt?: string; image?: string };
 
