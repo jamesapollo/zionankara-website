@@ -23,6 +23,9 @@ export const metadata: Metadata = {
   },
   description:
     "Shop the best Ankara and Kitenge fashion in Kenya. Discover African Ankara dresses, two-piece sets and unique African-inspired outfits. Worldwide shipping available.",
+  verification: {
+    google: "y5OWSE-j93uRYtNrk8OewOAkREnnWmhB1jydQUBgXCM",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
